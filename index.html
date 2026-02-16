@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRBC Counselor App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Onboarding Screen (shown on first visit) -->
+    <div id="onboarding" class="screen active">
+        <div class="onboarding-container">
+            <div class="logo-section">
+                <div class="anchor-icon">⚓</div>
+                <h1>IRBC Counselor</h1>
+                <p class="tagline">Welcome Aboard!</p>
+            </div>
+            
+            <form id="onboarding-form">
+                <div class="form-group">
+                    <label for="counselor-name">Your Name</label>
+                    <input type="text" id="counselor-name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cabin-select">Your Cabin</label>
+                    <select id="cabin-select" required>
+                        <option value="">Select your cabin...</option>
+                        <optgroup label="Adoption">
+                            <option value="Adoption 15">Adoption 15</option>
+                            <option value="Adoption 16">Adoption 16</option>
+                            <option value="Adoption 17">Adoption 17</option>
+                            <option value="Adoption 18">Adoption 18</option>
+                        </optgroup>
+                        <optgroup label="Barn">
+                            <option value="Barn 17">Barn 17</option>
+                            <option value="Barn 18">Barn 18</option>
+                            <option value="Barn 19">Barn 19</option>
+                            <option value="Barn 20">Barn 20</option>
+                            <option value="Barn 21">Barn 21</option>
+                            <option value="Barn 22">Barn 22</option>
+                            <option value="Barn 23">Barn 23</option>
+                            <option value="Barn 24">Barn 24</option>
+                            <option value="Barn 25">Barn 25</option>
+                            <option value="Barn 26">Barn 26</option>
+                            <option value="Barn 27">Barn 27</option>
+                            <option value="Barn 28">Barn 28</option>
+                            <option value="Barn 29">Barn 29</option>
+                            <option value="Barn 30">Barn 30</option>
+                        </optgroup>
+                        <optgroup label="Faith">
+                            <option value="Faith 12">Faith 12</option>
+                            <option value="Faith 13">Faith 13</option>
+                        </optgroup>
+                        <optgroup label="FY">
+                            <option value="FY 1">FY 1</option>
+                            <option value="FY 2">FY 2</option>
+                            <option value="FY 3">FY 3</option>
+                            <option value="FY 4">FY 4</option>
+                            <option value="FY 5">FY 5</option>
+                            <option value="FY 6">FY 6</option>
+                            <option value="FY 7">FY 7</option>
+                            <option value="FY 8">FY 8</option>
+                            <option value="FY 9">FY 9</option>
+                            <option value="FY 10">FY 10</option>
+                            <option value="FY 11">FY 11</option>
+                            <option value="FY 12">FY 12</option>
+                            <option value="FY 13">FY 13</option>
+                            <option value="FY 14">FY 14</option>
+                            <option value="FY 15">FY 15</option>
+                            <option value="FY 16">FY 16</option>
+                        </optgroup>
+                        <optgroup label="Grace">
+                            <option value="Grace 23">Grace 23</option>
+                            <option value="Grace 24">Grace 24</option>
+                            <option value="Grace 25">Grace 25</option>
+                            <option value="Grace 26">Grace 26</option>
+                        </optgroup>
+                        <optgroup label="Justification">
+                            <option value="Justification 27">Justification 27</option>
+                            <option value="Justification 28">Justification 28</option>
+                            <option value="Justification 29">Justification 29</option>
+                            <option value="Justification 30">Justification 30</option>
+                        </optgroup>
+                        <optgroup label="Loops">
+                            <option value="Loops 3-4">Loops 3-4</option>
+                            <option value="Loops 5">Loops 5</option>
+                        </optgroup>
+                        <optgroup label="Redemption">
+                            <option value="Redemption 21">Redemption 21</option>
+                            <option value="Redemption 22">Redemption 22</option>
+                        </optgroup>
+                        <optgroup label="Salvation">
+                            <option value="Salvation 1">Salvation 1</option>
+                            <option value="Salvation 2">Salvation 2</option>
+                            <option value="Salvation 3">Salvation 3</option>
+                            <option value="Salvation 4">Salvation 4</option>
+                            <option value="Salvation 5">Salvation 5</option>
+                            <option value="Salvation 6">Salvation 6</option>
+                            <option value="Salvation 7">Salvation 7</option>
+                            <option value="Salvation 8">Salvation 8</option>
+                            <option value="Salvation 9">Salvation 9</option>
+                        </optgroup>
+                        <optgroup label="Sanctification">
+                            <option value="Sanctification 31">Sanctification 31</option>
+                            <option value="Sanctification 32">Sanctification 32</option>
+                            <option value="Sanctification 33">Sanctification 33</option>
+                            <option value="Sanctification 34">Sanctification 34</option>
+                        </optgroup>
+                        <optgroup label="Security">
+                            <option value="Security 19">Security 19</option>
+                            <option value="Security 20">Security 20</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Team</label>
+                    <div id="team-display" class="team-display">
+                        <span class="team-badge">Select a cabin to see your team</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Your House</label>
+                    <div class="house-selector">
+                        <button type="button" class="house-btn" data-house="blue">
+                            <span class="ship-icon">🚢</span>
+                            <span>Blue Team</span>
+                        </button>
+                        <button type="button" class="house-btn" data-house="red">
+                            <span class="ship-icon">⛵</span>
+                            <span>Red Team</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Set Sail! ⚓</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="anchor-small">⚓</span>
+                    IRBC
+                </h1>
+                <div class="user-info" id="user-info">
+                    <span class="user-name"></span>
+                    <span class="user-cabin"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="app-content">
+            <!-- Home/Dashboard -->
+            <section id="home" class="content-section active">
+                <div class="dashboard">
+                    <div class="welcome-card">
+                        <h2>Welcome, <span id="dash-name"></span>! 👋</h2>
+                        <p class="cabin-info">
+                            <strong><span id="dash-cabin"></span></strong> | 
+                            Team: <span id="dash-team" class="team-badge"></span>
+                        </p>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Today</div>
+                                <div class="stat-value" id="current-day">Tuesday</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Next Up</div>
+                                <div class="stat-value">Chapel - 9:00am</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="today-highlight">
+                        <h3>🎯 Today's Highlights</h3>
+                        <div class="highlight-item">
+                            <span class="highlight-time">11:00 AM</span>
+                            <span class="highlight-event">All Camp Game: Cavalry Siege</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-time">1:00 PM</span>
+                            <span class="highlight-event">Team Competitions</span>
+                        </div>
+                        <div class="highlight-item special">
+                            <span class="highlight-time">3:20 PM</span>
+                            <span class="highlight-event">⚡ Your Zip Line Time!</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Schedule -->
+            <section id="schedule" class="content-section">
+                <h2 class="section-title">My Schedule</h2>
+                
+                <div class="schedule-filter">
+                    <button class="filter-btn active" data-day="all">All Week</button>
+                    <button class="filter-btn" data-day="monday">Mon</button>
+                    <button class="filter-btn" data-day="tuesday">Tue</button>
+                    <button class="filter-btn" data-day="wednesday">Wed</button>
+                    <button class="filter-btn" data-day="thursday">Thu</button>
+                    <button class="filter-btn" data-day="friday">Fri</button>
+                </div>
+
+                <div class="schedule-content">
+                    <div class="schedule-card highlight-card">
+                        <h3>🎯 Your Zip Line Time</h3>
+                        <div class="zipline-info">
+                            <div class="zip-day">Tuesday</div>
+                            <div class="zip-time">3:20 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="schedule-card">
+                        <h3>Daily Schedule (Tue-Fri)</h3>
+                        <div class="schedule-list">
+                            <div class="schedule-item">
+                                <span class="time">7:00</span>
+                                <span class="event">Good Morning (Cabin Clean up)</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">7:15</span>
+                                <span class="event">Coffee Shop Open</span>
+                            </div>
+                            <div class="schedule-item counselor-only">
+                                <span class="time">7:55</span>
+                                <span class="event">⭐ Counselor Meeting (Floor Hockey)</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">8:00</span>
+                                <span class="event">Waterfront Sign-Up @ Office</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">8:15</span>
+                                <span class="event">Breakfast</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">9:00</span>
+                                <span class="event">Chapel</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">10:00</span>
+                                <span class="event">Cabin Follow Up & Personal Devos</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">11:00</span>
+                                <span class="event">All Camp Activity - Meet in Chapel</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">12:00</span>
+                                <span class="event">Lunch</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">1:00</span>
+                                <span class="event">Team Competitions</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">2:00</span>
+                                <span class="event">Waterfront/Pool/Crafts/Free Time</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">2:30</span>
+                                <span class="event">Coffee Shop & Concessions Open</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">4:45</span>
+                                <span class="event">Summit Seekers (Chapel)</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">5:45</span>
+                                <span class="event">Supper</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">6:30</span>
+                                <span class="event">Tournaments</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="time">8:00</span>
+                                <span class="event">Chapel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competitions -->
+            <section id="competitions" class="content-section">
+                <h2 class="section-title">Competitions</h2>
+                
+                <div class="comp-tabs">
+                    <button class="comp-tab active" data-tab="schedule">Schedule</button>
+                    <button class="comp-tab" data-tab="rules">Game Rules</button>
+                    <button class="comp-tab" data-tab="tournaments">Tournaments</button>
+                </div>
+
+                <div id="comp-schedule" class="comp-content active">
+                    <div class="comp-week">
+                        <div class="comp-day">
+                            <h3>Monday</h3>
+                            <div class="comp-time">11:00 AM - All Camp</div>
+                            <div class="comp-game">Cabin Activities</div>
+                            
+                            <div class="comp-time">1:00 PM - Team Competitions</div>
+                            <div class="comp-match">
+                                <div class="match-card">
+                                    <strong>Squinney Ball</strong><br>
+                                    <small>Near The Rock</small>
+                                </div>
+                                <div class="match-card">
+                                    <strong>Citadel Smash</strong><br>
+                                    <small>Maze</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comp-day">
+                            <h3>Tuesday</h3>
+                            <div class="comp-time">11:00 AM - All Camp</div>
+                            <div class="comp-game">Cavalry Siege</div>
+                            
+                            <div class="comp-time">1:00 PM - Team Competitions</div>
+                            <div class="comp-match">
+                                <div class="match-card">
+                                    <strong>Squinney Ball</strong><br>
+                                    <small>Near The Rock</small>
+                                </div>
+                                <div class="match-card">
+                                    <strong>Banner Raid</strong><br>
+                                    <small>Mini Golf Field</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="comp-rules" class="comp-content">
+                    <div class="rules-list">
+                        <button class="rule-card" data-game="squinney">
+                            <div class="rule-icon">🏐</div>
+                            <div class="rule-name">Squinney Ball</div>
+                        </button>
+                        <button class="rule-card" data-game="banner">
+                            <div class="rule-icon">🚩</div>
+                            <div class="rule-name">Banner Raid</div>
+                        </button>
+                        <button class="rule-card" data-game="citadel">
+                            <div class="rule-icon">🏰</div>
+                            <div class="rule-name">Citadel Smash</div>
+                        </button>
+                        <button class="rule-card" data-game="seats">
+                            <div class="rule-icon">⚔️</div>
+                            <div class="rule-name">Seats of the Roundtable</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="comp-tournaments" class="comp-content">
+                    <div class="tournament-list">
+                        <h3>Daily Tournaments (6:15 PM)</h3>
+                        <div class="tournament-item">
+                            <strong>Every Day:</strong> Carpetball, GAGA Ball
+                        </div>
+                        <div class="tournament-item">
+                            <strong>Monday:</strong> 5v5 Soccer, 6v6 Speed Volleyball
+                        </div>
+                        <div class="tournament-item">
+                            <strong>Tuesday:</strong> 7v7 Flag Football, Archery
+                        </div>
+                        <div class="tournament-item">
+                            <strong>Wednesday:</strong> 10v10 Dodgeball
+                        </div>
+                        <div class="tournament-item">
+                            <strong>Thursday:</strong> Afternoon Duos Disc Golf
+                        </div>
+                        <div class="tournament-item">
+                            <strong>Friday:</strong> 3v3 Basketball, 6v6 Squinney Ball
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Verse Tracker -->
+            <section id="verses" class="content-section">
+                <h2 class="section-title">Bible Verse Tracker</h2>
+                
+                <div class="verse-form-card">
+                    <form id="verse-form">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="verse-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>How many campers said their verses today?</label>
+                            <input type="number" id="verse-count" min="0" placeholder="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Notes (optional)</label>
+                            <textarea id="verse-notes" rows="3" placeholder="Any additional notes..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Submit ✓</button>
+                    </form>
+                    
+                    <div id="verse-success" class="success-message" style="display: none;">
+                        ✓ Verse count submitted successfully!
+                    </div>
+                </div>
+
+                <div class="verse-history">
+                    <h3>This Week's Submissions</h3>
+                    <div class="submission-item">
+                        <span class="submission-date">Monday, June 10</span>
+                        <span class="submission-count">8 campers</span>
+                    </div>
+                    <div class="submission-item">
+                        <span class="submission-date">Tuesday, June 11</span>
+                        <span class="submission-count">10 campers</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Announcements -->
+            <section id="announcements" class="content-section">
+                <h2 class="section-title">Announcements 📢</h2>
+                
+                <div class="announcement-feed">
+                    <div class="announcement-card priority">
+                        <div class="announcement-header">
+                            <span class="announcement-badge">Important</span>
+                            <span class="announcement-time">2 hours ago</span>
+                        </div>
+                        <div class="announcement-body">
+                            <strong>Weather Update</strong>
+                            <p>Thunderstorms expected this afternoon. All outdoor activities will move indoors after lunch. Check with activity leaders for locations.</p>
+                        </div>
+                    </div>
+
+                    <div class="announcement-card">
+                        <div class="announcement-header">
+                            <span class="announcement-badge">Info</span>
+                            <span class="announcement-time">5 hours ago</span>
+                        </div>
+                        <div class="announcement-body">
+                            <strong>Coffee Shop Hours Extended</strong>
+                            <p>Tonight's coffee shop hours extended until 8:00 PM. Extra snacks available!</p>
+                        </div>
+                    </div>
+
+                    <div class="announcement-card">
+                        <div class="announcement-header">
+                            <span class="announcement-badge">Reminder</span>
+                            <span class="announcement-time">Yesterday</span>
+                        </div>
+                        <div class="announcement-body">
+                            <strong>Counselor Meeting</strong>
+                            <p>Don't forget tomorrow's counselor meeting at 7:55 AM at Floor Hockey area.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources -->
+            <section id="resources" class="content-section">
+                <h2 class="section-title">Resources</h2>
+                
+                <div class="resource-grid">
+                    <button class="resource-card">
+                        <div class="resource-icon">📖</div>
+                        <h3>Sermon Notes</h3>
+                        <p>Chapel message outlines</p>
+                    </button>
+
+                    <button class="resource-card">
+                        <div class="resource-icon">❓</div>
+                        <h3>Follow-Up Questions</h3>
+                        <p>Counselor discussion guides</p>
+                    </button>
+
+                    <button class="resource-card">
+                        <div class="resource-icon">🛡️</div>
+                        <h3>Safety Protocols</h3>
+                        <p>Activity safety guidelines</p>
+                    </button>
+
+                    <button class="resource-card">
+                        <div class="resource-icon">📚</div>
+                        <h3>Training Materials</h3>
+                        <p>Counselor handbook & guides</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Reports -->
+            <section id="reports" class="content-section">
+                <h2 class="section-title">Reports</h2>
+                
+                <div class="report-tabs">
+                    <button class="report-tab active" data-type="maintenance">Maintenance Request</button>
+                    <button class="report-tab" data-type="incident">Incident Report</button>
+                </div>
+
+                <div id="maintenance-form" class="report-form active">
+                    <form>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" placeholder="e.g., Barn 20, Chapel, Pool" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Issue Description</label>
+                            <textarea rows="4" placeholder="Describe the maintenance issue..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select required>
+                                <option value="">Select priority...</option>
+                                <option value="low">Low - Can wait</option>
+                                <option value="medium">Medium - Soon</option>
+                                <option value="high">High - Urgent</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Submit Request</button>
+                    </form>
+                </div>
+
+                <div id="incident-form" class="report-form">
+                    <form>
+                        <div class="form-group">
+                            <label>Date & Time</label>
+                            <input type="datetime-local" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Camper Name</label>
+                            <input type="text" placeholder="Full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea rows="4" placeholder="What happened?" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Action Taken</label>
+                            <textarea rows="3" placeholder="What did you do?" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Supervisor Notified</label>
+                            <input type="text" placeholder="Who did you tell?" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-section="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-section="schedule">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Schedule</span>
+            </button>
+            <button class="nav-btn" data-section="competitions">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Compete</span>
+            </button>
+            <button class="nav-btn" data-section="verses">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">Verses</span>
+            </button>
+            <button class="nav-btn" data-section="more">
+                <span class="nav-icon">⋯</span>
+                <span class="nav-label">More</span>
+            </button>
+        </nav>
+
+        <!-- More Menu (slides up) -->
+        <div id="more-menu" class="more-menu">
+            <div class="more-menu-content">
+                <button class="more-menu-close">✕</button>
+                <h3>More</h3>
+                <button class="more-menu-item" data-section="announcements">
+                    📢 Announcements
+                </button>
+                <button class="more-menu-item" data-section="resources">
+                    📚 Resources
+                </button>
+                <button class="more-menu-item" data-section="reports">
+                    🔧 Reports
+                </button>
+                <button class="more-menu-item" id="change-team-btn">
+                    ⚓ Change Team/Cabin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Rules Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
